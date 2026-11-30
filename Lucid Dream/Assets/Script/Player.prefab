@@ -1036,7 +1036,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3213002817825625091}
   - component: {fileID: 4646313723087160231}
-  - component: {fileID: 6352103422336700451}
   - component: {fileID: 8656762071944160421}
   m_Layer: 0
   m_Name: CameraArms
@@ -1111,14 +1110,6 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!81 &6352103422336700451
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7651931808907920458}
-  m_Enabled: 1
 --- !u!114 &8656762071944160421
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1136,10 +1127,10 @@ MonoBehaviour:
   m_RequiresOpaqueTextureOption: 2
   m_CameraType: 1
   m_Cameras: []
-  m_RendererIndex: -1
+  m_RendererIndex: 2
   m_VolumeLayerMask:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 0
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
   m_RenderPostProcessing: 0

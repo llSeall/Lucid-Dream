@@ -9178,6 +9178,10 @@ PrefabInstance:
       propertyPath: variableJumpMultiplier
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4646313723087160231, guid: dac8c35310f36924388264dd416d5c45, type: 3}
+      propertyPath: near clip plane
+      value: 0.01
+      objectReference: {fileID: 0}
     - target: {fileID: 4900828194951895049, guid: dac8c35310f36924388264dd416d5c45, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -9254,6 +9258,10 @@ PrefabInstance:
       propertyPath: objectPairs.Array.data[1].closedEyeWorldObject
       value: 
       objectReference: {fileID: 1901761511}
+    - target: {fileID: 5243431615637155417, guid: dac8c35310f36924388264dd416d5c45, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6194092327478373680, guid: dac8c35310f36924388264dd416d5c45, type: 3}
       propertyPath: m_LocalPosition.x
       value: 37.87
@@ -9310,6 +9318,10 @@ PrefabInstance:
       propertyPath: maxRaycastDistance
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 7651931808907920458, guid: dac8c35310f36924388264dd416d5c45, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8188827822009602205, guid: dac8c35310f36924388264dd416d5c45, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -9320,6 +9332,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 8968904058566600339, guid: dac8c35310f36924388264dd416d5c45, type: 3}
+    - {fileID: 6352103422336700451, guid: dac8c35310f36924388264dd416d5c45, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
