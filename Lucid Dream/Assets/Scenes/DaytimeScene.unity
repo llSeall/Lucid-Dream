@@ -6307,8 +6307,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34b9615b7aa9db744a4f888c0da32af3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Script_Outline
-  maxRaycastDistance: 10
-  sphereRadius: 0.15
+  maxDetectDistance: 6
+  aimForgivenessRadius: 0.28
   interactableLayer:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -18656,6 +18656,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3946131930108257695, guid: 9908ba1dd8ffac043b90128cc4f7eb3e, type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4063996277394691793, guid: 9908ba1dd8ffac043b90128cc4f7eb3e, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4467145257109202022, guid: 9908ba1dd8ffac043b90128cc4f7eb3e, type: 3}
