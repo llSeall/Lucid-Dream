@@ -4,6 +4,7 @@ using UnityEngine.Events;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.ResourceManagement.AsyncOperations;
+using TMPro;
 
 public class NewspaperObject : MonoBehaviour
 {
@@ -12,42 +13,59 @@ public class NewspaperObject : MonoBehaviour
     private static NewspaperObject activeNewspaper;
 
     [Header("🔍 Highlight & Interaction Settings")]
-    [Tooltip("UI คำใบ้ตอนหันมอง (เช่น ปุ่ม [E] อ่านหนังสือพิมพ์)")]
+    [Tooltip("UI คำใบ้ตอนหันมอง (เช่น [E] ดูหนังสือพิมพ์ | [R] อ่านข้อความ)")]
     public GameObject promptUI;
     [Tooltip("Component Outline สำหรับไฮไลท์ขอบหนังสือพิมพ์")]
     public Outline outlineComponent;
     public KeyCode interactKey = KeyCode.E;
+    public KeyCode textReadKey = KeyCode.R;
     public KeyCode exitKey = KeyCode.Escape;
     public float interactDistance = 2.5f;
 
-    [Header("🖼️ Newspaper UI References")]
-    [Tooltip("Panel หลักของหน้าต่างแสดงหนังสือพิมพ์")]
+    [Header("🖼️ Newspaper Image UI References (โหมดดูภาพ)")]
+    [Tooltip("Panel หลักของหน้าต่างแสดงภาพหนังสือพิมพ์")]
     [SerializeField] private GameObject newspaperPanel;
     [Tooltip("UI Image ที่ใช้แสดงภาพหนังสือพิมพ์กลางจอ")]
     [SerializeField] private Image newspaperDisplayImage;
+    [Tooltip("ข้อความบอกปุ่มกดด้านล่างตอนดูภาพ (แปลตามภาษาอัตโนมัติเหมือน Reader Hint Text)")]
+    [SerializeField] private TextMeshProUGUI imageModeHintText;
     [Tooltip("เป้าเล็งตรงกลางจอของผู้เล่น (จะถูกซ่อนขณะอ่าน)")]
     [SerializeField] private GameObject playerCrosshairUI;
 
-    [Header("🌐 Localization Sprites (ภาพตามภาษา)")]
-    [Tooltip("ใช้ Asset Table จาก Unity Localization (ถ้าใส่ช่องนี้ ระบบจะดึงจากตารางแปลอัตโนมัติ)")]
+    [Header("📖 Text-Only Reader UI References (โหมดกด R อ่านเฉพาะตัวอักษร)")]
+    [Tooltip("Panel พื้นหลังสีดำสำหรับโหมดอ่านข้อความ")]
+    [SerializeField] private GameObject textReaderPanel;
+    [Tooltip("ข้อความสีขาวสำหรับแสดงเนื้อหา")]
+    [SerializeField] private TextMeshProUGUI readerBodyText;
+    [Tooltip("ข้อความบอกปุ่มกดด้านล่าง (Optional เช่น [R] ดูภาพต้นฉบับ | [E / ESC] ปิด)")]
+    [SerializeField] private TextMeshProUGUI readerHintText;
+
+    [Header("🌐 Localization Content (ภาพและข้อความตามภาษาที่ตั้งค่าไว้)")]
+    [Tooltip("ใช้ Asset Table จาก Unity Localization (ถ้าใส่ช่องนี้ ระบบจะดึงภาพจากตารางแปลอัตโนมัติ)")]
     [SerializeField] private LocalizedSprite localizedNewspaperSprite;
-    [Tooltip("ภาพหนังสือพิมพ์ภาษาไทย (ใช้สำรองหากไม่ได้ผูก Asset Table)")]
+    [Tooltip("ภาพหนังสือพิมพ์ภาษาไทย")]
     [SerializeField] private Sprite thaiNewspaperSprite;
-    [Tooltip("ภาพหนังสือพิมพ์ภาษาอังกฤษ (ใช้สำรองหากไม่ได้ผูก Asset Table)")]
+    [Tooltip("ภาพหนังสือพิมพ์ภาษาอังกฤษ")]
     [SerializeField] private Sprite englishNewspaperSprite;
 
+    [Space(6)]
+    [Tooltip("ใช้ String Table จาก Unity Localization (Optional)")]
+    [SerializeField] private LocalizedString localizedTextContent;
+
+    [TextArea(5, 15)]
+    [Tooltip("ข้อความภาษาไทย (แสดงอัตโนมัติเมื่อเกมตั้งเป็นภาษาไทย)")]
+    [SerializeField] private string thaiContentText;
+
+    [TextArea(5, 15)]
+    [Tooltip("ข้อความภาษาอังกฤษ (แสดงอัตโนมัติเมื่อเกมตั้งเป็นภาษาอังกฤษ)")]
+    [SerializeField] private string englishContentText;
+
     [Header("🔎 Zoom & Drag Pan Settings")]
-    [Tooltip("เปอร์เซ็นต์การซูมเริ่มต้นเมื่อกดคลิกซ้ายครั้งแรก")]
     [SerializeField] private float defaultZoomPercent = 180f;
-    [Tooltip("เปอร์เซ็นต์การซูมต่ำสุดเมื่อเลื่อนเมาส์กลางลง")]
     [SerializeField] private float minZoomPercent = 120f;
-    [Tooltip("เปอร์เซ็นต์การซูมสูงสุดเมื่อเลื่อนเมาส์กลางขึ้น")]
     [SerializeField] private float maxZoomPercent = 300f;
-    [Tooltip("ความเร็วในการปรับ % ต่อการหมุนลูกกลิ้ง 1 ขั้น")]
     [SerializeField] private float scrollZoomStep = 15f;
-    [Tooltip("ความเร็วในการลากเลื่อนภาพตอนซูม")]
     [SerializeField] private float dragPanSpeed = 1.0f;
-    [Tooltip("ความนุ่มนวลในการซูมและเลื่อนภาพ")]
     [SerializeField] private float zoomSmoothSpeed = 14f;
 
     [Header("Events (Optional)")]
@@ -61,7 +79,9 @@ public class NewspaperObject : MonoBehaviour
     private float currentZoomPercent;
     private Vector2 targetAnchoredPos = Vector2.zero;
 
-    // ตัวแปรแยกแยะ "คลิกซูม" กับ "คลิกค้างลากเลื่อนภาพ"
+    private bool isTextOnlyMode = false;
+    private bool isHighlighted = false;
+
     private Vector2 mouseDownPos;
     private Vector2 lastMousePos;
     private bool isDragging = false;
@@ -85,6 +105,11 @@ public class NewspaperObject : MonoBehaviour
         if (newspaperPanel != null)
         {
             newspaperPanel.SetActive(false);
+        }
+
+        if (textReaderPanel != null)
+        {
+            textReaderPanel.SetActive(false);
         }
 
         currentZoomPercent = defaultZoomPercent;
@@ -111,12 +136,15 @@ public class NewspaperObject : MonoBehaviour
         if (activeNewspaper == this && IsReadingNewspaper)
         {
             ApplyLocalizedSprite();
+            RefreshImageModeHintText();
+            RefreshLocalizedReaderText();
         }
     }
 
     public void SetHighlight(bool active)
     {
         if (IsReadingNewspaper) active = false;
+        isHighlighted = active;
 
         if (promptUI != null)
         {
@@ -129,15 +157,18 @@ public class NewspaperObject : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// เปิดอ่านแบบดูภาพหนังสือพิมพ์ (ปุ่ม E)
+    /// </summary>
     public void OpenNewspaper()
     {
         if (IsReadingNewspaper) return;
 
         IsReadingNewspaper = true;
         activeNewspaper = this;
+        isTextOnlyMode = false;
         SetHighlight(false);
 
-        // รีเซ็ตสถานะซูมและตำแหน่งกลับเป็นค่าเริ่มต้น (100% กลางจอ)
         isZoomed = false;
         isDragging = false;
         targetAnchoredPos = Vector2.zero;
@@ -150,14 +181,116 @@ public class NewspaperObject : MonoBehaviour
         }
 
         ApplyLocalizedSprite();
+        RefreshImageModeHintText();
 
         if (newspaperPanel != null) newspaperPanel.SetActive(true);
+        if (textReaderPanel != null) textReaderPanel.SetActive(false);
         if (playerCrosshairUI != null) playerCrosshairUI.SetActive(false);
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
         OnOpenNewspaper?.Invoke();
+    }
+
+    /// <summary>
+    /// เปิดโหมดอ่านเฉพาะตัวอักษรสีขาวบนพื้นหลังมืด (ปุ่ม R)
+    /// </summary>
+    public void OpenTextReaderMode()
+    {
+        if (!IsReadingNewspaper)
+        {
+            IsReadingNewspaper = true;
+            activeNewspaper = this;
+            SetHighlight(false);
+
+            if (playerCrosshairUI != null) playerCrosshairUI.SetActive(false);
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+
+            OnOpenNewspaper?.Invoke();
+        }
+        else if (activeNewspaper != this)
+        {
+            return;
+        }
+
+        isTextOnlyMode = true;
+        isZoomed = false;
+        isDragging = false;
+
+        RefreshLocalizedReaderText();
+
+        if (newspaperPanel != null) newspaperPanel.SetActive(false);
+        if (textReaderPanel != null) textReaderPanel.SetActive(true);
+    }
+
+    /// <summary>
+    /// สลับระหว่างโหมดดูภาพ <-> โหมดอ่านตัวอักษร (กด R ขณะเปิดอ่านอยู่)
+    /// </summary>
+    public void ToggleTextReaderMode()
+    {
+        if (activeNewspaper != this || !IsReadingNewspaper) return;
+
+        if (isTextOnlyMode)
+        {
+            isTextOnlyMode = false;
+            ApplyLocalizedSprite();
+            RefreshImageModeHintText();
+            if (textReaderPanel != null) textReaderPanel.SetActive(false);
+            if (newspaperPanel != null) newspaperPanel.SetActive(true);
+        }
+        else
+        {
+            OpenTextReaderMode();
+        }
+    }
+
+    private bool IsGameLanguageThai()
+    {
+        if (LocalizationSettings.SelectedLocale != null)
+        {
+            return LocalizationSettings.SelectedLocale.Identifier.Code.ToLower().StartsWith("th");
+        }
+        return false;
+    }
+
+    private void RefreshImageModeHintText()
+    {
+        if (imageModeHintText == null) return;
+
+        bool isThai = IsGameLanguageThai();
+        imageModeHintText.text = isThai
+            ? "[R] อ่านตัวอักษร   |   [E / ESC] ปิด"
+            : "[R] Read Text   |   [E / ESC] Close";
+    }
+
+    private void RefreshLocalizedReaderText()
+    {
+        if (readerBodyText == null) return;
+
+        readerBodyText.color = Color.white;
+        bool isThai = IsGameLanguageThai();
+
+        if (localizedTextContent != null && !localizedTextContent.IsEmpty)
+        {
+            readerBodyText.text = localizedTextContent.GetLocalizedString();
+        }
+        else if (isThai)
+        {
+            readerBodyText.text = !string.IsNullOrEmpty(thaiContentText) ? thaiContentText : englishContentText;
+        }
+        else
+        {
+            readerBodyText.text = !string.IsNullOrEmpty(englishContentText) ? englishContentText : thaiContentText;
+        }
+
+        if (readerHintText != null)
+        {
+            readerHintText.text = isThai
+                ? "[R] ดูภาพต้นฉบับ   |   [E / ESC] ปิด"
+                : "[R] View Image   |   [E / ESC] Close";
+        }
     }
 
     public void CloseNewspaper()
@@ -169,8 +302,10 @@ public class NewspaperObject : MonoBehaviour
         activeNewspaper = null;
         isZoomed = false;
         isDragging = false;
+        isTextOnlyMode = false;
 
         if (newspaperPanel != null) newspaperPanel.SetActive(false);
+        if (textReaderPanel != null) textReaderPanel.SetActive(false);
         if (playerCrosshairUI != null) playerCrosshairUI.SetActive(true);
 
         Cursor.lockState = CursorLockMode.Locked;
@@ -185,21 +320,38 @@ public class NewspaperObject : MonoBehaviour
         activeNewspaper = null;
         isZoomed = false;
         isDragging = false;
+        isTextOnlyMode = false;
         if (newspaperPanel != null) newspaperPanel.SetActive(false);
+        if (textReaderPanel != null) textReaderPanel.SetActive(false);
     }
 
     private void Update()
     {
-        if (activeNewspaper != this || !IsReadingNewspaper) return;
+        if (!IsReadingNewspaper)
+        {
+            if (isHighlighted && !JustClosedThisFrame && Input.GetKeyDown(textReadKey))
+            {
+                OpenTextReaderMode();
+            }
+            return;
+        }
 
-        // 1. กด Esc เพื่อออกโดยไม่เปิดเมนูหยุดเกม
-        if (Input.GetKeyDown(exitKey))
+        if (activeNewspaper != this) return;
+
+        if (Input.GetKeyDown(exitKey) || Input.GetKeyDown(interactKey))
         {
             CloseNewspaper();
             return;
         }
 
-        // 2. จัดการคลิกซ้าย: แยกระหว่าง "คลิกสั้นๆ เพื่อซูมเข้า/ออก" กับ "คลิกค้างลากเพื่อเลื่อนภาพ"
+        if (Input.GetKeyDown(textReadKey))
+        {
+            ToggleTextReaderMode();
+            return;
+        }
+
+        if (isTextOnlyMode) return;
+
         if (Input.GetMouseButtonDown(0))
         {
             mouseDownPos = Input.mousePosition;
@@ -224,7 +376,6 @@ public class NewspaperObject : MonoBehaviour
         }
         else if (Input.GetMouseButtonUp(0))
         {
-            // ถ้าไม่ได้ลากภาพ (เป็นแค่การคลิกปกติ) ให้สลับ ซูมเข้า <-> ซูมออก
             if (!isDragging)
             {
                 isZoomed = !isZoomed;
@@ -236,7 +387,6 @@ public class NewspaperObject : MonoBehaviour
             isDragging = false;
         }
 
-        // รองรับการกดคลิกขวาค้างเพื่อลากเลื่อนภาพตอนซูมด้วย (เผื่อผู้เล่นถนัดคลิกขวา)
         if (isZoomed)
         {
             if (Input.GetMouseButtonDown(1))
@@ -250,7 +400,6 @@ public class NewspaperObject : MonoBehaviour
             }
         }
 
-        // 3. หมุนลูกกลิ้งเมาส์กลางเพื่อปรับ % การซูม (ทำงานตอนซูมอยู่)
         float scroll = Input.mouseScrollDelta.y;
         if (isZoomed && Mathf.Abs(scroll) > 0.01f)
         {
@@ -284,7 +433,6 @@ public class NewspaperObject : MonoBehaviour
 
         if (isZoomed)
         {
-            // จำกัดขอบเขตไม่ให้ลากภาพหลุดออกนอกหน้าจอ
             Vector2 rectSize = imageRectTransform.rect.size;
             Vector2 scaledSize = rectSize * targetScaleValue;
 
@@ -337,13 +485,7 @@ public class NewspaperObject : MonoBehaviour
             return;
         }
 
-        string langCode = "en";
-        if (LocalizationSettings.SelectedLocale != null)
-        {
-            langCode = LocalizationSettings.SelectedLocale.Identifier.Code.ToLower();
-        }
-
-        if (langCode.StartsWith("th") && thaiNewspaperSprite != null)
+        if (IsGameLanguageThai() && thaiNewspaperSprite != null)
         {
             newspaperDisplayImage.sprite = thaiNewspaperSprite;
         }

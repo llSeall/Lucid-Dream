@@ -45,10 +45,6 @@ public class NoteAppUI : MonoBehaviour
     {
         LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
 
-        if (ComputerUIManager.Instance != null)
-        {
-            ComputerUIManager.Instance.hasReadTodayNote = true;
-        }
 
         LoadNotes();
     }
@@ -120,7 +116,16 @@ public class NoteAppUI : MonoBehaviour
 
         selectedIndex = Mathf.Clamp(index, 0, availableNotes.Count - 1);
         var selectedNote = availableNotes[selectedIndex];
-
+        // ✨ ปลดล็อกการนอนเมื่อผู้เล่นเปิดอ่านโน๊ตของวันปัจจุบัน (หรือถ้าไม่มีโน๊ตของวันนั้น ให้ปลดล็อกเมื่ออ่านโน๊ตล่าสุด)
+        var manager = ComputerUIManager.Instance;
+        if (manager != null)
+        {
+            bool hasNoteForToday = availableNotes.Exists(n => n.dayNumber == manager.currentDay);
+            if (!hasNoteForToday || selectedNote.dayNumber == manager.currentDay)
+            {
+                manager.hasReadTodayNote = true;
+            }
+        }
         // ✨ สลับ Sprite ของแท็บโน๊ต (Active vs Waiting)
         for (int i = 0; i < spawnedItems.Count; i++)
         {

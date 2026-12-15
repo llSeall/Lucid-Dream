@@ -12,6 +12,7 @@ public class GameData
     public float currentStress = 0f;
     public string mapSeed = "";
     public string selectedLanguage = "th";
+    public bool hasReadTodayNote = false; // ✨ เพิ่มการเซฟสถานะอ่านโน๊ตประจำวัน
     public List<string> collectedItems = new List<string>();
 }
 
@@ -165,7 +166,10 @@ public class SaveManager : MonoBehaviour
 
             if (InventoryManager.Instance != null) InventoryManager.Instance.PackageDataForSave(ref gameData);
             if (LevelGenerator.Instance != null) gameData.mapSeed = LevelGenerator.Instance.GetMapSeed();
-
+            if (ComputerUIManager.Instance != null)
+            {
+                gameData.hasReadTodayNote = ComputerUIManager.Instance.hasReadTodayNote;
+            }
             if (LocalizationSettings.SelectedLocale != null)
             {
                 string langCode = LocalizationSettings.SelectedLocale.Identifier.Code;
@@ -247,6 +251,10 @@ public class SaveManager : MonoBehaviour
         if (StressManager.Instance != null) StressManager.Instance.SyncWithSaveManager();
         if (InventoryManager.Instance != null) InventoryManager.Instance.SyncFromSaveManager();
         if (LevelGenerator.Instance != null) LevelGenerator.Instance.GenerateMapFromSave(gameData.mapSeed);
+        if (ComputerUIManager.Instance != null)
+        {
+            ComputerUIManager.Instance.SyncWithSaveManager();
+        }
     }
 
     public void SetLanguageByCode(string langCode)

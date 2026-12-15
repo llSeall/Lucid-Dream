@@ -50,6 +50,7 @@ public class ComputerUIManager : MonoBehaviour
 
     private void Start()
     {
+        hasReadTodayNote = false; // ✨ บังคับเริ่มต้นเป็น false เสมอเมื่อโหลดฉาก
         SyncDayWithTimeManager();
         CloseAllWindows();
         if (notificationPanel != null) notificationPanel.SetActive(false);
@@ -76,8 +77,6 @@ public class ComputerUIManager : MonoBehaviour
         CloseAllWindows();
         if (noteWindow != null) noteWindow.SetActive(true);
 
-        // ✨ ปลดล็อก: เมื่อผู้เล่นกดเปิดแอปโน๊ต ถือว่าได้อ่านโน๊ตประจำวันเรียบร้อยแล้ว
-        hasReadTodayNote = true;
     }
 
     public void OpenChatApp()
@@ -86,7 +85,22 @@ public class ComputerUIManager : MonoBehaviour
         if (chatWindow != null) chatWindow.SetActive(true);
         if (chatNotificationDot != null) chatNotificationDot.SetActive(false);
     }
-
+    public void SyncWithSaveManager()
+    {
+        SyncDayWithTimeManager();
+        if (SaveManager.Instance != null)
+        {
+            // ดึงสถานะจากเซฟ (ถ้าวันตรงกัน)
+            if (SaveManager.Instance.gameData.currentDay == currentDay)
+            {
+                hasReadTodayNote = SaveManager.Instance.gameData.hasReadTodayNote;
+            }
+            else
+            {
+                hasReadTodayNote = false;
+            }
+        }
+    }
     public void CloseChatApp()
     {
         if (chatWindow != null) chatWindow.SetActive(false);
