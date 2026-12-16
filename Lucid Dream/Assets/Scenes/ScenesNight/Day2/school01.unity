@@ -1501,6 +1501,7 @@ GameObject:
   m_Component:
   - component: {fileID: 36415175}
   - component: {fileID: 36415176}
+  - component: {fileID: 36415177}
   m_Layer: 0
   m_Name: Shadow8 (2)
   m_TagString: Untagged
@@ -1582,6 +1583,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &36415177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 36415174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1001 &38585686
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2564,6 +2578,136 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3895381185816113531, guid: 5da19c4ffcb0131429db7e6bce78fbbb, type: 3}
   m_PrefabInstance: {fileID: 68672593}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &69330816
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 69330821}
+  - component: {fileID: 69330820}
+  - component: {fileID: 69330819}
+  - component: {fileID: 69330818}
+  - component: {fileID: 69330817}
+  m_Layer: 0
+  m_Name: SaveAuto
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &69330817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 69330816}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf049a96b27e6b4fb9cd93fe5058c4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoSaveTrigger
+  customSpawnPoint: {fileID: 69330821}
+  playerTag: Player
+  saveOnce: 1
+  audioSource: {fileID: 0}
+  saveSoundClip: {fileID: 0}
+--- !u!65 &69330818
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 69330816}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &69330819
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 69330816}
+  m_Enabled: 0
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &69330820
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 69330816}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &69330821
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 69330816}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.42, y: 1.82, z: 127.81}
+  m_LocalScale: {x: 18.982124, y: 5.1487, z: 0.70071447}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &69394305
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4085,15 +4229,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.x
-      value: 32.47371
+      value: 31.038696
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.y
-      value: 32.473698
+      value: 31.038685
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.z
-      value: 32.4737
+      value: 31.038689
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4101,7 +4245,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.0021499991
+      value: -0.060000002
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -5991,6 +6135,7 @@ GameObject:
   m_Component:
   - component: {fileID: 153947901}
   - component: {fileID: 153947902}
+  - component: {fileID: 153947903}
   m_Layer: 0
   m_Name: Shadow8 (3)
   m_TagString: Untagged
@@ -6072,6 +6217,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &153947903
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 153947900}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1001 &154121453
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6761,8 +6919,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Find your name
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b4ad1d07ec5cff94383fcc6dca97c817, type: 2}
+  m_sharedMaterial: {fileID: 1634359722195175379, guid: b4ad1d07ec5cff94383fcc6dca97c817, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6786,15 +6944,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 61.23
+  m_fontSizeBase: 61.23
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -6859,7 +7017,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: 1634359722195175379, guid: b4ad1d07ec5cff94383fcc6dca97c817, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -7561,6 +7719,7 @@ GameObject:
   m_Component:
   - component: {fileID: 200906364}
   - component: {fileID: 200906365}
+  - component: {fileID: 200906366}
   m_Layer: 0
   m_Name: Shadow8
   m_TagString: Untagged
@@ -7642,6 +7801,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &200906366
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200906363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1 &201522240
 GameObject:
   m_ObjectHideFlags: 0
@@ -12572,6 +12744,7 @@ GameObject:
   m_Component:
   - component: {fileID: 329103220}
   - component: {fileID: 329103221}
+  - component: {fileID: 329103222}
   m_Layer: 0
   m_Name: Shadow8 (6)
   m_TagString: Untagged
@@ -12653,6 +12826,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &329103222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 329103219}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1 &331950148
 GameObject:
   m_ObjectHideFlags: 0
@@ -13554,6 +13740,7 @@ GameObject:
   m_Component:
   - component: {fileID: 366191316}
   - component: {fileID: 366191317}
+  - component: {fileID: 366191318}
   m_Layer: 0
   m_Name: Shadow8
   m_TagString: Untagged
@@ -13635,6 +13822,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &366191318
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 366191315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1001 &366327438
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16222,6 +16422,7 @@ GameObject:
   m_Component:
   - component: {fileID: 440366057}
   - component: {fileID: 440366058}
+  - component: {fileID: 440366059}
   m_Layer: 0
   m_Name: Shadow8 (6)
   m_TagString: Untagged
@@ -16303,6 +16504,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &440366059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 440366056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1001 &440977316
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17656,6 +17870,7 @@ GameObject:
   m_Component:
   - component: {fileID: 472793764}
   - component: {fileID: 472793765}
+  - component: {fileID: 472793766}
   m_Layer: 0
   m_Name: Shadow8 (8)
   m_TagString: Untagged
@@ -17737,6 +17952,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &472793766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 472793763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1 &473760616
 GameObject:
   m_ObjectHideFlags: 0
@@ -18134,15 +18362,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.x
-      value: 32.47371
+      value: 31.038696
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.y
-      value: 32.473698
+      value: 31.038685
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.z
-      value: 32.4737
+      value: 31.038689
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -18150,7 +18378,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.0021499991
+      value: -0.060000002
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -18765,7 +18993,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3688685202576500085, guid: 6d92e4feb988b3a4f9b19364e5625303, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.32
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 3688685202576500085, guid: 6d92e4feb988b3a4f9b19364e5625303, type: 3}
       propertyPath: m_LocalPosition.z
@@ -18880,15 +19108,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.x
-      value: 32.47371
+      value: 31.038696
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.y
-      value: 32.473698
+      value: 31.038685
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.z
-      value: 32.4737
+      value: 31.038689
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -18896,7 +19124,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.0021499991
+      value: -0.060000002
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -19560,6 +19788,7 @@ GameObject:
   m_Component:
   - component: {fileID: 526008275}
   - component: {fileID: 526008276}
+  - component: {fileID: 526008277}
   m_Layer: 0
   m_Name: Shadow8 (1)
   m_TagString: Untagged
@@ -19641,6 +19870,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &526008277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 526008274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1001 &530372565
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20128,15 +20370,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.x
-      value: 32.47371
+      value: 31.038696
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.y
-      value: 32.473698
+      value: 31.038685
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.z
-      value: 32.4737
+      value: 31.038689
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -20144,7 +20386,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.0021499991
+      value: -0.060000002
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -22195,15 +22437,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.x
-      value: 32.47371
+      value: 31.038696
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.y
-      value: 32.473698
+      value: 31.038685
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.z
-      value: 32.4737
+      value: 31.038689
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -22211,7 +22453,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.0021499991
+      value: -0.060000002
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -25755,15 +25997,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.x
-      value: 32.47371
+      value: 31.038696
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.y
-      value: 32.473698
+      value: 31.038685
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.z
-      value: 32.4737
+      value: 31.038689
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -25771,7 +26013,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.0021499991
+      value: -0.060000002
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -31542,6 +31784,7 @@ GameObject:
   m_Component:
   - component: {fileID: 868173857}
   - component: {fileID: 868173858}
+  - component: {fileID: 868173859}
   m_Layer: 0
   m_Name: Shadow8 (5)
   m_TagString: Untagged
@@ -31623,6 +31866,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &868173859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 868173856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1 &870067343
 GameObject:
   m_ObjectHideFlags: 0
@@ -33949,6 +34205,7 @@ GameObject:
   m_Component:
   - component: {fileID: 946527942}
   - component: {fileID: 946527943}
+  - component: {fileID: 946527944}
   m_Layer: 0
   m_Name: Shadow8 (5)
   m_TagString: Untagged
@@ -34030,6 +34287,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &946527944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 946527941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1 &946848761
 GameObject:
   m_ObjectHideFlags: 0
@@ -36013,7 +36283,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6194092327478373680, guid: dac8c35310f36924388264dd416d5c45, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.92
+      value: -1.83
       objectReference: {fileID: 0}
     - target: {fileID: 6194092327478373680, guid: dac8c35310f36924388264dd416d5c45, type: 3}
       propertyPath: m_LocalPosition.y
@@ -36021,7 +36291,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6194092327478373680, guid: dac8c35310f36924388264dd416d5c45, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 131.79
+      value: 2.83
       objectReference: {fileID: 0}
     - target: {fileID: 6194092327478373680, guid: dac8c35310f36924388264dd416d5c45, type: 3}
       propertyPath: m_LocalRotation.w
@@ -37394,6 +37664,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1027794235}
   - component: {fileID: 1027794236}
+  - component: {fileID: 1027794237}
   m_Layer: 0
   m_Name: Shadow8 (1)
   m_TagString: Untagged
@@ -37475,6 +37746,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1027794237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1027794234}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1001 &1028056537
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -38296,6 +38580,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1055706324}
   - component: {fileID: 1055706325}
+  - component: {fileID: 1055706326}
   m_Layer: 0
   m_Name: Shadow8 (8)
   m_TagString: Untagged
@@ -38377,6 +38662,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1055706326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055706323}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1001 &1059856231
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -41249,6 +41547,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1151459249}
   - component: {fileID: 1151459250}
+  - component: {fileID: 1151459251}
   m_Layer: 0
   m_Name: Shadow8 (7)
   m_TagString: Untagged
@@ -41330,6 +41629,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1151459251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1151459248}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1001 &1156203713
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42603,15 +42915,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.x
-      value: 32.47371
+      value: 31.038696
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.y
-      value: 32.473698
+      value: 31.038685
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.z
-      value: 32.4737
+      value: 31.038689
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -42619,7 +42931,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.0021499991
+      value: -0.060000002
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -42811,6 +43123,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1187047776}
   - component: {fileID: 1187047777}
+  - component: {fileID: 1187047778}
   m_Layer: 0
   m_Name: Shadow8 (5)
   m_TagString: Untagged
@@ -42892,6 +43205,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1187047778
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1187047775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1001 &1188577558
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -45248,15 +45574,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.x
-      value: 32.47371
+      value: 31.038696
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.y
-      value: 32.473698
+      value: 31.038685
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.z
-      value: 32.4737
+      value: 31.038689
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -45264,7 +45590,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.0021499991
+      value: -0.060000002
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -45936,6 +46262,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1287758884}
   - component: {fileID: 1287758885}
+  - component: {fileID: 1287758886}
   m_Layer: 0
   m_Name: Shadow8 (3)
   m_TagString: Untagged
@@ -46017,6 +46344,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1287758886
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1287758883}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1001 &1289474658
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48141,15 +48481,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.x
-      value: 32.47371
+      value: 31.038696
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.y
-      value: 32.473698
+      value: 31.038685
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.z
-      value: 32.4737
+      value: 31.038689
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -48157,7 +48497,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.0021499991
+      value: -0.060000002
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -48566,15 +48906,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.x
-      value: 32.47371
+      value: 31.038696
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.y
-      value: 32.473698
+      value: 31.038685
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.z
-      value: 32.4737
+      value: 31.038689
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -48582,7 +48922,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.0021499991
+      value: -0.060000002
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -50722,15 +51062,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.x
-      value: 32.47371
+      value: 31.038696
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.y
-      value: 32.473698
+      value: 31.038685
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.z
-      value: 32.4737
+      value: 31.038689
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -50738,7 +51078,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.0021499991
+      value: -0.06
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -51839,15 +52179,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.x
-      value: 32.47371
+      value: 31.038696
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.y
-      value: 32.473698
+      value: 31.038685
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.z
-      value: 32.4737
+      value: 31.038689
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -51855,7 +52195,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.0021499991
+      value: -0.060000002
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -51971,6 +52311,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1482105070}
   - component: {fileID: 1482105071}
+  - component: {fileID: 1482105072}
   m_Layer: 0
   m_Name: Shadow8 (2)
   m_TagString: Untagged
@@ -52052,6 +52393,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1482105072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1482105069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1001 &1484335518
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -52762,7 +53116,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3688685202576500085, guid: 6d92e4feb988b3a4f9b19364e5625303, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.325
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 3688685202576500085, guid: 6d92e4feb988b3a4f9b19364e5625303, type: 3}
       propertyPath: m_LocalPosition.z
@@ -53321,6 +53675,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1542779865}
   - component: {fileID: 1542779866}
+  - component: {fileID: 1542779867}
   m_Layer: 0
   m_Name: Shadow8 (7)
   m_TagString: Untagged
@@ -53402,6 +53757,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1542779867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1542779864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1001 &1545121812
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -54687,6 +55055,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1575628719}
   - component: {fileID: 1575628720}
+  - component: {fileID: 1575628721}
   m_Layer: 0
   m_Name: Shadow8 (4)
   m_TagString: Untagged
@@ -54768,6 +55137,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1575628721
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1575628718}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!4 &1581459347 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1036198098733115222, guid: 1a3036fc3894b18478d29e98924d37aa, type: 3}
@@ -55559,6 +55941,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1595071002}
   - component: {fileID: 1595071003}
+  - component: {fileID: 1595071004}
   m_Layer: 0
   m_Name: Shadow8 (3)
   m_TagString: Untagged
@@ -55640,6 +56023,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1595071004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1595071001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1 &1595611941
 GameObject:
   m_ObjectHideFlags: 0
@@ -55650,6 +56046,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1595611942}
   - component: {fileID: 1595611943}
+  - component: {fileID: 1595611944}
   m_Layer: 0
   m_Name: Shadow8 (1)
   m_TagString: Untagged
@@ -55731,6 +56128,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1595611944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1595611941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1001 &1595952558
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -55978,6 +56388,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1614288720}
   - component: {fileID: 1614288721}
+  - component: {fileID: 1614288722}
   m_Layer: 0
   m_Name: Shadow8 (4)
   m_TagString: Untagged
@@ -56059,6 +56470,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1614288722
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1614288719}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1001 &1624284460
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -57122,15 +57546,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.x
-      value: 32.47371
+      value: 31.038696
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.y
-      value: 32.473698
+      value: 31.038685
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.z
-      value: 32.4737
+      value: 31.038689
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -57138,7 +57562,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.0021499991
+      value: -0.060000002
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -58142,6 +58566,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1694201261}
   - component: {fileID: 1694201262}
+  - component: {fileID: 1694201263}
   m_Layer: 0
   m_Name: Shadow8
   m_TagString: Untagged
@@ -58223,6 +58648,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1694201263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1694201260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!108 &1694794064 stripped
 Light:
   m_CorrespondingSourceObject: {fileID: 9089133528237303348, guid: 8aef6e5dae8340f469b3ff1bbb7b4e17, type: 3}
@@ -59839,15 +60277,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.x
-      value: 32.47371
+      value: 31.038696
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.y
-      value: 32.473698
+      value: 31.038685
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.z
-      value: 32.4737
+      value: 31.038689
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -59855,7 +60293,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.0021499991
+      value: -0.060000002
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -61286,6 +61724,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1760276935}
   - component: {fileID: 1760276936}
+  - component: {fileID: 1760276937}
   m_Layer: 0
   m_Name: Shadow8 (2)
   m_TagString: Untagged
@@ -61367,6 +61806,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1760276937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1760276934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1 &1762964241
 GameObject:
   m_ObjectHideFlags: 0
@@ -64799,7 +65251,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3688685202576500085, guid: 6d92e4feb988b3a4f9b19364e5625303, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.32
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 3688685202576500085, guid: 6d92e4feb988b3a4f9b19364e5625303, type: 3}
       propertyPath: m_LocalPosition.z
@@ -64910,6 +65362,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1863404932}
   - component: {fileID: 1863404933}
+  - component: {fileID: 1863404934}
   m_Layer: 0
   m_Name: Shadow8 (6)
   m_TagString: Untagged
@@ -64991,6 +65444,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1863404934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1863404931}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1001 &1863497331
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -66551,15 +67017,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.x
-      value: 32.47371
+      value: 31.038696
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.y
-      value: 32.473698
+      value: 31.038685
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalScale.z
-      value: 32.4737
+      value: 31.038689
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -66567,7 +67033,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.0021499991
+      value: -0.060000002
       objectReference: {fileID: 0}
     - target: {fileID: 2713903965331804127, guid: aecce35ac0b1e4449bd414ca57d95f6a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -68368,6 +68834,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1962594724}
   - component: {fileID: 1962594725}
+  - component: {fileID: 1962594726}
   m_Layer: 0
   m_Name: Shadow8 (4)
   m_TagString: Untagged
@@ -68449,6 +68916,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1962594726
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1962594723}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1001 &1967382160
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -73969,6 +74449,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2112869118}
   - component: {fileID: 2112869119}
+  - component: {fileID: 2112869120}
   m_Layer: 0
   m_Name: Shadow8 (7)
   m_TagString: Untagged
@@ -74050,6 +74531,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &2112869120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2112869117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f9a81dd9b61bb408d93cb4d2a336ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard25D
+  targetToFace: {fileID: 991421539}
 --- !u!1001 &2113035820
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -75779,3 +76273,4 @@ SceneRoots:
   - {fileID: 473798129}
   - {fileID: 1756389989}
   - {fileID: 510992908}
+  - {fileID: 69330821}
