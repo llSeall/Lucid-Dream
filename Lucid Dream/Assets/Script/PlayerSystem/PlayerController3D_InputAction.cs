@@ -1348,7 +1348,22 @@ public class PlayerController3D_InputAction : MonoBehaviour
             camComponent.fieldOfView = newFOV;
         }
     }
+    public void TeleportToCheckpoint(Vector3 targetPos, float targetYaw)
+    {
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            rb.position = targetPos;
+        }
 
+        transform.position = targetPos;
+        yaw = targetYaw;
+        pitch = 0f;
+        transform.eulerAngles = new Vector3(0f, yaw, 0f);
+
+        Physics.SyncTransforms();
+    }
     public float GetDefaultSensitivity() => initialSensitivity > 0 ? initialSensitivity : 2f;
     public float GetDefaultFOV() => initialFOV > 0 ? initialFOV : 60f;
     #endregion

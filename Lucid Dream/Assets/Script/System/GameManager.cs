@@ -119,7 +119,7 @@ public class GameManager : MonoBehaviour
 
         if (ScreenFader.Instance != null)
         {
-            ScreenFader.Instance.SetBlackInstant();
+            ScreenFader.Instance.ShowLoadingScreen();
         }
 
         if (StressManager.Instance != null)
@@ -140,6 +140,13 @@ public class GameManager : MonoBehaviour
         Debug.Log("<color=green><b>ผู้เล่นออกจากฝันสำเร็จ! ตื่นนอนเข้าสู่ตอนเช้า...</b></color>");
         wasCaughtByGhost = false;
 
+        // ✨ 1. ล้างพิกัดเช็กพอยต์ของเมื่อคืนก่อนเซฟวันใหม่
+        if (SaveManager.Instance != null)
+        {
+            SaveManager.Instance.ClearCheckpointData();
+        }
+
+        // ✨ 2. ค่อยเพิ่มวันและสั่ง SaveGame() + โหลดฉากเช้าวันใหม่
         if (TimeManager.Instance != null)
         {
             TimeManager.Instance.ExitDreamToDaytime();

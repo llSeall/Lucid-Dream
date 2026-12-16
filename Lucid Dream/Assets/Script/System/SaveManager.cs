@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.IO;
@@ -12,8 +13,14 @@ public class GameData
     public float currentStress = 0f;
     public string mapSeed = "";
     public string selectedLanguage = "th";
-    public bool hasReadTodayNote = false; // ✨ เพิ่มการเซฟสถานะอ่านโน๊ตประจำวัน
+    public bool hasReadTodayNote = false;
     public List<string> collectedItems = new List<string>();
+
+    // ✨ จำตำแหน่งจุดเซฟล่าสุด (ทำงานเฉพาะตอนเหยียบ AutoSaveTrigger)
+    public bool hasCheckpoint = false;
+    public string checkpointSceneName = "";
+    public Vector3 checkpointPosition = Vector3.zero;
+    public float checkpointRotationY = 0f;
 }
 
 public class SaveManager : MonoBehaviour
@@ -54,8 +61,6 @@ public class SaveManager : MonoBehaviour
 
     private void Start()
     {
-        ResetData();
-
         string savedLanguage = PlayerPrefs.GetString("SelectedLanguageCode", "");
         if (!string.IsNullOrEmpty(savedLanguage))
         {
@@ -80,9 +85,9 @@ public class SaveManager : MonoBehaviour
     {
         currentSlot = slot;
 
-        // กำหนดค่าใน RAM
         gameData.currentDay = 2;
         gameData.currentState = GameState.Nighttime;
+        ClearCheckpointData();
 
         if (TimeManager.Instance != null)
         {
@@ -90,28 +95,100 @@ public class SaveManager : MonoBehaviour
             TimeManager.Instance.currentState = GameState.Nighttime;
         }
 
-        // เขียนลงไฟล์เซฟ
         string json = JsonUtility.ToJson(gameData, true);
         File.WriteAllText(GetSaveFilePath(currentSlot), json);
 
-        // สั่งโหลดฉาก ซึ่ง GameManager จะตรวจพบ Demo Mode และส่งกลับ Main Menu
         if (GameManager.Instance != null)
         {
             GameManager.Instance.LoadSceneForState(GameState.Nighttime);
         }
     }
-
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (scene.name == "MainMenuScene") return;
+        if (scene.name == "MainMenuScene")
+        {
+            if (ScreenFader.Instance != null) ScreenFader.Instance.FadeToClear(0.4f);
+            return;
+        }
+
+        // ✨ โหลดข้อมูลล่าสุดจากไฟล์เซฟของสล็อตปัจจุบันเสมอ (ป้องกันข้อมูลใน RAM หายตอนรีโหลดซีน)
+        string path = GetSaveFilePath(currentSlot);
+        if (File.Exists(path))
+        {
+            string json = File.ReadAllText(path);
+            gameData = JsonUtility.FromJson<GameData>(json);
+        }
 
         NotifyAllManagersToSync();
-        Debug.Log("<color=cyan><b>[SaveManager] ซิงค์ข้อมูลเซฟเข้าสู่ระบบเรียบร้อย!</b></color>");
 
-        if (PlayerWakeUpEffect.Instance != null)
+        Debug.Log($"<color=yellow><b>[SaveManager DEBUG] โหลดซีน: {scene.name} | hasCheckpoint: {gameData.hasCheckpoint} | savedScene: '{gameData.checkpointSceneName}' | pos: {gameData.checkpointPosition}</b></color>");
+
+        if (gameData.hasCheckpoint && gameData.checkpointSceneName == scene.name)
         {
-            PlayerWakeUpEffect.Instance.PlayWakeUpAnimation();
+            StartCoroutine(TeleportToCheckpointRoutine());
         }
+        else
+        {
+            if (PlayerWakeUpEffect.Instance != null)
+            {
+                PlayerWakeUpEffect.Instance.PlayWakeUpAnimation();
+            }
+
+            if (ScreenFader.Instance != null)
+            {
+                ScreenFader.Instance.HideLoadingScreen(0.45f, 0.5f);
+            }
+        }
+    }
+
+    private IEnumerator TeleportToCheckpointRoutine()
+    {
+        // รอ 2 เฟรมฟิสิกส์ให้ทุกสคริปต์ในฉาก (รวมถึง Player และ LevelGenerator) ทำงานเสร็จสมบูรณ์
+        yield return new WaitForFixedUpdate();
+        yield return new WaitForFixedUpdate();
+
+        PlayerController3D_InputAction playerCtrl = PlayerController3D_InputAction.Instance != null
+            ? PlayerController3D_InputAction.Instance
+            : FindAnyObjectByType<PlayerController3D_InputAction>();
+
+        if (playerCtrl != null)
+        {
+            playerCtrl.TeleportToCheckpoint(gameData.checkpointPosition, gameData.checkpointRotationY);
+            Debug.Log($"<color=green><b>[SaveManager] 📍 วาร์ปสำเร็จ! ตัวละครอยู่ที่: {playerCtrl.transform.position} (เป้าหมาย: {gameData.checkpointPosition})</b></color>");
+        }
+        else
+        {
+            Debug.LogError("🚨 [SaveManager] หา PlayerController3D_InputAction ไม่เจอในฉาก!");
+        }
+
+        if (ScreenFader.Instance != null)
+        {
+            ScreenFader.Instance.HideLoadingScreen(0.45f, 0.5f);
+        }
+    }
+
+    /// <summary>
+    /// ✨ บันทึกพิกัดตอนเหยียบเซฟ แล้วเซฟเกมตามปกติ
+    /// </summary>
+    public void SaveAtPosition(Vector3 pos, float rotY)
+    {
+        gameData.hasCheckpoint = true;
+        gameData.checkpointSceneName = SceneManager.GetActiveScene().name;
+        gameData.checkpointPosition = pos;
+        gameData.checkpointRotationY = rotY;
+
+        SaveGame();
+    }
+
+    /// <summary>
+    /// ล้างข้อมูลจุดเช็กพอยต์ (ควรเรียกเมื่อจบความฝันตื่นขึ้นเช้าวันใหม่)
+    /// </summary>
+    public void ClearCheckpointData()
+    {
+        gameData.hasCheckpoint = false;
+        gameData.checkpointSceneName = "";
+        gameData.checkpointPosition = Vector3.zero;
+        gameData.checkpointRotationY = 0f;
     }
 
     /// <summary>
@@ -121,28 +198,28 @@ public class SaveManager : MonoBehaviour
     {
         currentSlot = slot;
 
-        // 1. ลบไฟล์เซฟเก่าในดิสก์
         ClearSave(slot);
 
-        // 2. รีเซ็ตค่าใน Manager ต่างๆ ใน RAM ป้องกันข้อมูลค้างจากเกมรอบเดิม
         if (TimeManager.Instance != null)
         {
             TimeManager.Instance.currentDay = 0;
             TimeManager.Instance.currentState = GameState.Nighttime;
         }
 
+        if (ComputerUIManager.Instance != null)
+        {
+            ComputerUIManager.Instance.hasReadTodayNote = false;
+        }
+
         if (StressManager.Instance != null)
         {
-            // รีเซ็ตค่าความเครียดใน RAM (ถ้ามีฟังก์ชัน ResetStress หรือปรับค่าตรงๆ)
             gameData.currentStress = 0f;
         }
 
-        // 3. ตั้งค่าโครงสร้างข้อมูลใหม่เริ่มต้นที่ Day 0
         gameData = new GameData();
         gameData.currentDay = 0;
         gameData.currentState = GameState.Nighttime;
 
-        // 4. บันทึกไฟล์ใหม่ลงดิสก์
         string json = JsonUtility.ToJson(gameData, true);
         File.WriteAllText(GetSaveFilePath(currentSlot), json);
 
@@ -194,6 +271,11 @@ public class SaveManager : MonoBehaviour
         currentSlot = slot;
         string path = GetSaveFilePath(slot);
 
+        if (ScreenFader.Instance != null)
+        {
+            ScreenFader.Instance.ShowLoadingScreen();
+        }
+
         if (!File.Exists(path))
         {
             PrepareNewGame(slot);
@@ -212,6 +294,19 @@ public class SaveManager : MonoBehaviour
                 SetLanguageByCode(gameData.selectedLanguage);
             }
 
+            // ✨ กรณี 1: มีจุดเช็กพอยต์ที่เหยียบเซฟไว้ -> โหลดซีนนั้นโดยตรงและวาร์ปไปเกิดตรงจุดที่เหยียบ
+            if (gameData.hasCheckpoint && !string.IsNullOrEmpty(gameData.checkpointSceneName))
+            {
+                if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.currentState = gameData.currentState;
+                    GameManager.Instance.wasCaughtByGhost = false;
+                }
+                SceneManager.LoadScene(gameData.checkpointSceneName);
+                return;
+            }
+
+            // กรณี 2: ซีนปกติที่ไม่ได้มีจุดเช็กพอยต์ -> โหลดซีนตามระบบเดิม 100%
             GameState targetState = gameData.currentState;
             if (targetState == GameState.Nighttime && gameData.currentDay > 0)
             {
@@ -225,6 +320,7 @@ public class SaveManager : MonoBehaviour
         catch (System.Exception e)
         {
             Debug.LogError($"โหลดเซฟล้มเหลว: {e.Message}");
+            if (ScreenFader.Instance != null) ScreenFader.Instance.FadeToClear(0.3f);
             ResetData();
         }
     }
