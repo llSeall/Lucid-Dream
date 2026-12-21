@@ -135,6 +135,10 @@ MonoBehaviour:
     m_Localized: I did
     m_Metadata:
       m_Items: []
+  - m_Id: 160445296640
+    m_Localized: You're a mistake
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

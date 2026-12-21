@@ -72,6 +72,13 @@ public class QuizClassroomManager : MonoBehaviour
     [SerializeField] private List<Light> roomLights = new List<Light>();
     [SerializeField] private float flickerDuration = 1.0f;
     [SerializeField] private float flickerSpeed = 0.08f;
+    [Tooltip("ระยะเวลาที่ไฟดับทั้งห้องตอนตอบผิด (วินาที)")]
+    [SerializeField] private float wrongBlackoutDuration = 1.2f;
+
+    [Header("🔊 Sound Settings ✨")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip correctSoundClip;
+    [SerializeField] private AudioClip wrongSoundClip;
 
     [Header("⚠️ Penalty Objects (ตอบผิดเปิดออปเจกต์สะสม)")]
     [SerializeField] private GameObject[] penaltyObjects = new GameObject[3];
@@ -80,9 +87,7 @@ public class QuizClassroomManager : MonoBehaviour
     [Tooltip("ใส่รายการประตูทั้งหมดที่ต้องการควบคุมในห้องนี้")]
     [SerializeField] private List<QuizDoorConfig> doors = new List<QuizDoorConfig>();
 
-    [Header("😱 Jumpscare & UI Settings ✨")]
-    [SerializeField] private CanvasGroup textOverlayCanvasGroup;
-    [SerializeField] private TMP_Text jumpscareWarningText;
+    [Header("😱 Jumpscare & Board Message Settings ✨")]
     [SerializeField] private LocalizedString lastWordsMessage;
     [SerializeField] private LocalizedString passedMessage;
     [SerializeField] private float textDisplayDuration = 2.5f;
@@ -107,6 +112,11 @@ public class QuizClassroomManager : MonoBehaviour
     {
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
+
+        if (audioSource == null)
+        {
+            audioSource = GetComponent<AudioSource>();
+        }
     }
 
     private void OnEnable()
@@ -127,11 +137,6 @@ public class QuizClassroomManager : MonoBehaviour
         }
 
         ClearPenaltyObjects();
-
-        if (textOverlayCanvasGroup != null)
-        {
-            textOverlayCanvasGroup.alpha = 0f;
-        }
 
         // 1. สั่งล็อกประตูทางออก (Exit / Both) ไว้ตั้งแต่เริ่มเกม
         LockExitDoorsOnStart();
@@ -314,20 +319,34 @@ public class QuizClassroomManager : MonoBehaviour
 
         if (isCorrect)
         {
+            // เล่นเสียงตอบถูก
+            if (audioSource != null && correctSoundClip != null)
+            {
+                audioSource.PlayOneShot(correctSoundClip);
+            }
+
             yield return StartCoroutine(FlickerLightsRoutine());
         }
         else
         {
             wrongCount++;
 
+            // เล่นเสียงตอบผิด
+            if (audioSource != null && wrongSoundClip != null)
+            {
+                audioSource.PlayOneShot(wrongSoundClip);
+            }
+
             if (wrongCount <= penaltyObjects.Length && penaltyObjects[wrongCount - 1] != null)
             {
                 penaltyObjects[wrongCount - 1].SetActive(true);
             }
 
-            yield return StartCoroutine(FlickerLightsRoutine());
+            // ✨ ดับไฟทั้งห้องแบบไม่กระพริบ
+            yield return StartCoroutine(BlackoutLightsRoutine(turnBackOn: wrongCount < 3));
 
-            if (wrongCount >= 4)
+            // ✨ ตอบผิดครั้งที่ 3 ให้จัมป์สแกร์เลย
+            if (wrongCount >= 3)
             {
                 yield return StartCoroutine(TriggerJumpscareSequence());
                 yield break;
@@ -358,36 +377,42 @@ public class QuizClassroomManager : MonoBehaviour
         }
     }
 
-    private IEnumerator TriggerJumpscareSequence()
+    /// <summary>
+    /// ดับไฟทั้งห้องทันทีโดยไม่กระพริบ แล้วค่อยเปิดกลับ (หากไม่ใช่ครั้งที่โดนจัมป์สแกร์)
+    /// </summary>
+    private IEnumerator BlackoutLightsRoutine(bool turnBackOn)
     {
-        if (jumpscareWarningText != null && lastWordsMessage != null)
+        foreach (var light in roomLights)
         {
-            jumpscareWarningText.text = lastWordsMessage.GetLocalizedString();
+            if (light != null) light.enabled = false;
         }
 
-        if (textOverlayCanvasGroup != null)
+        yield return new WaitForSeconds(wrongBlackoutDuration);
+
+        if (turnBackOn)
         {
-            float timer = 0f;
-            while (timer < 0.5f)
+            foreach (var light in roomLights)
             {
-                timer += Time.deltaTime;
-                textOverlayCanvasGroup.alpha = Mathf.Clamp01(timer / 0.5f);
-                yield return null;
+                if (light != null) light.enabled = true;
             }
+        }
+    }
+
+    private IEnumerator TriggerJumpscareSequence()
+    {
+        // ✨ เปลี่ยนข้อความบนกระดานดำเป็นข้อความก่อนจัมป์สแกร์
+        if (boardText != null && lastWordsMessage != null && !lastWordsMessage.IsEmpty)
+        {
+            boardText.text = lastWordsMessage.GetLocalizedString();
+        }
+
+        // เปิดไฟห้องกลับมาชั่วคราวเพื่อให้ผู้เล่นมองเห็นข้อความบนกระดานดำ
+        foreach (var light in roomLights)
+        {
+            if (light != null) light.enabled = true;
         }
 
         yield return new WaitForSeconds(textDisplayDuration);
-
-        if (textOverlayCanvasGroup != null)
-        {
-            float timer = 0f;
-            while (timer < 0.3f)
-            {
-                timer += Time.deltaTime;
-                textOverlayCanvasGroup.alpha = Mathf.Clamp01(1f - (timer / 0.3f));
-                yield return null;
-            }
-        }
 
         if (JumpscareUI.Instance != null)
         {
