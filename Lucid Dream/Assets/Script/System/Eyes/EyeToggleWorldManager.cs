@@ -200,7 +200,11 @@ public class EyeToggleWorldManager : MonoBehaviour
     private void HandleInput()
     {
         if (isTransitioning) return;
-
+        // ✨ ป้องกันการกดคลิกซ้ายแล้วไปติดระบบหลับตาขณะที่กำลังใช้งานคอมพิวเตอร์
+        if (ComputerInteraction.IsInteractingWithPC || TerminalPCInteraction.IsInteractingWithTerminal)
+        {
+            return;
+        }
         bool leftClickPressed = false;
 
 #if ENABLE_INPUT_SYSTEM

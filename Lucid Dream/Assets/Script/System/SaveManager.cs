@@ -16,6 +16,8 @@ public class GameData
     public bool hasReadTodayNote = false;
     public List<string> collectedItems = new List<string>();
 
+    // ✨ เพิ่มบรรทัดนี้เพื่อเก็บรหัสห้องออฟฟิศ Day 3 ที่ผู้เล่นปลดล็อกแล้ว
+    public List<string> unlockedOfficeCodes = new List<string>();
     // ✨ จำตำแหน่งจุดเซฟล่าสุด (ทำงานเฉพาะตอนเหยียบ AutoSaveTrigger)
     public bool hasCheckpoint = false;
     public string checkpointSceneName = "";

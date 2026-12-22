@@ -140,7 +140,6 @@ public class RaycastTo3DUI : MonoBehaviour
             }
         }
     }
-
     private void ProcessClickAndDrag(GameObject targetUI, PointerEventData pointerData, RaycastResult raycastResult)
     {
         if (targetUI == null && currentDraggedUI == null) return;
@@ -148,9 +147,28 @@ public class RaycastTo3DUI : MonoBehaviour
         // กดเมาส์ซ้ายลง (Begin Drag & Press Down)
         if (Input.GetMouseButtonDown(0))
         {
+            if (raycastResult.module == null && canvasGraphicRaycaster != null)
+            {
+                raycastResult.module = canvasGraphicRaycaster;
+            }
+
             pointerData.pointerPressRaycast = raycastResult;
+            pointerData.pointerCurrentRaycast = raycastResult;
             pointerData.pointerPress = targetUI;
             pointerData.rawPointerPress = targetUI;
+
+            // ✨ ตรวจสอบว่าเป็น TMP_InputField หรือไม่ ถ้าใช่ให้สั่ง Activate โดยตรงเพื่อเลี่ยงบั๊ก NullReferenceException
+            var inputField = targetUI != null ? targetUI.GetComponentInParent<TMPro.TMP_InputField>() : null;
+            if (inputField != null)
+            {
+                if (EventSystem.current != null)
+                {
+                    EventSystem.current.SetSelectedGameObject(inputField.gameObject);
+                }
+                inputField.Select();
+                inputField.ActivateInputField();
+                return;
+            }
 
             ExecuteEvents.ExecuteHierarchy(targetUI, pointerData, ExecuteEvents.pointerDownHandler);
 
@@ -182,6 +200,10 @@ public class RaycastTo3DUI : MonoBehaviour
 
             if (targetUI != null)
             {
+                // ✨ ถ้าปล่อยเมาส์บน InputField ให้ข้ามไปเลยเพราะเรา Activate ไปแล้วตอนกดลง
+                var inputField = targetUI.GetComponentInParent<TMPro.TMP_InputField>();
+                if (inputField != null) return;
+
                 ExecuteEvents.ExecuteHierarchy(targetUI, pointerData, ExecuteEvents.pointerUpHandler);
                 ExecuteEvents.ExecuteHierarchy(targetUI, pointerData, ExecuteEvents.pointerClickHandler);
             }

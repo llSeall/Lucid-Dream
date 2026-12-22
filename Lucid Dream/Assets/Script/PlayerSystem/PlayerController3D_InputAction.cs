@@ -416,6 +416,7 @@ public class PlayerController3D_InputAction : MonoBehaviour
 
     void OnJumpPressed(InputAction.CallbackContext context)
     {
+        if (ComputerInteraction.IsInteractingWithPC || TerminalPCInteraction.IsInteractingWithTerminal || NewspaperObject.IsReadingNewspaper) return;
         if (DialogueUIController.Instance != null && DialogueUIController.Instance.IsDialogueActive) return;
         if (PlayerWakeUpEffect.Instance != null && PlayerWakeUpEffect.Instance.IsWakingUp) return;
         if (isStunned || isClimbingVault) return;
@@ -446,8 +447,7 @@ public class PlayerController3D_InputAction : MonoBehaviour
     void Update()
     {
         if (PauseMenuManager.Instance != null && PauseMenuManager.Instance.IsPaused) return;
-        if (ComputerInteraction.IsInteractingWithPC || NewspaperObject.IsReadingNewspaper) return;
-
+        if (ComputerInteraction.IsInteractingWithPC || TerminalPCInteraction.IsInteractingWithTerminal || NewspaperObject.IsReadingNewspaper) return;
         if (climbCooldownTimer > 0f)
         {
             climbCooldownTimer -= Time.deltaTime;

@@ -1,4 +1,4 @@
-using System.Collections;
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -17,28 +17,40 @@ public class CheatManager : MonoBehaviour
     [Tooltip("ปุ่มสำหรับกด สลับเปิด/ปิด สูตรสเตมิน่าไม่จำกัด (เช่น F1)")]
     [SerializeField] private KeyCode toggleStaminaKey = KeyCode.F1;
 
-    [System.Serializable]
-    public struct SceneWarpData
+    [Serializable]
+    public struct SceneWarpGroup
     {
-        [Tooltip("ชื่อฉาก/ซีนที่ต้องการย้ายไป (ต้องพิมพ์ให้ตรงกับใน Build Settings)")]
-        public string sceneName;
-        [Tooltip("ปุ่ม F1, F2, F3... ที่ใช้กดเพื่อวาร์ปไปฉากนี้")]
+        [Tooltip("ชื่อกลุ่ม/สถานที่ เช่น โรงเรียน, ออฟฟิศ (เอาไว้ดูง่ายๆ ใน Inspector)")]
+        public string groupName;
+
+        [Tooltip("ปุ่มที่ใช้กดเพื่อวาร์ปและสลับซีนในกลุ่มนี้ (เช่น F2, F3, F4)")]
         public KeyCode warpKey;
+
+        [Tooltip("รายชื่อซีนย่อยทั้งหมดในกลุ่มนี้ กดปุ่มเดิมซ้ำจะวนไปยังซีนถัดไป")]
+        public string[] sceneNames;
     }
 
-    [Header("2. Scene Warp Cheat 🌀")]
-    [Tooltip("กดปุ่ม + ด้านล่างเพื่อเพิ่มฉากและกำหนดปุ่มกดย้ายซีนได้ไม่จำกัด")]
+    [Header("2. Scene Warp Cheat (Subset Cycling) 🌀")]
+    [Tooltip("กด + เพิ่มกลุ่มสถานที่ และใส่รายชื่อซีนย่อยใน sceneNames เพื่อกดปุ่มเดิมวนสลับซีนได้")]
     [SerializeField]
-    private SceneWarpData[] sceneWarps = new SceneWarpData[]
+    private SceneWarpGroup[] sceneWarps = new SceneWarpGroup[]
     {
-        new SceneWarpData { sceneName = "Scene_01", warpKey = KeyCode.F2 },
-        new SceneWarpData { sceneName = "Scene_02", warpKey = KeyCode.F3 },
-        new SceneWarpData { sceneName = "Scene_03", warpKey = KeyCode.F4 }
+        new SceneWarpGroup
+        {
+            groupName = "School",
+            warpKey = KeyCode.F2,
+            sceneNames = new string[] { "School_01", "School_02" }
+        },
+        new SceneWarpGroup
+        {
+            groupName = "Office",
+            warpKey = KeyCode.F3,
+            sceneNames = new string[] { "Office_01", "Office_02", "Office_03" }
+        }
     };
 
     void Awake()
     {
-        // ค้นหา PlayerController3D อัตโนมัติหากยังไม่ได้ใส่ใน Inspector
         if (playerController == null)
         {
             playerController = FindFirstObjectByType<PlayerController3D_InputAction>();
@@ -67,27 +79,42 @@ public class CheatManager : MonoBehaviour
 
             if (playerController != null)
             {
-                playerController.RefillStaminaToMax(); // เติมสเตมิน่าให้เต็มตลอดเวลา
+                playerController.RefillStaminaToMax();
             }
         }
 
         // ---------------------------------------------
-        // 2. ระบบโกงย้ายฉาก (Scene Warping)
+        // 2. ระบบโกงย้ายฉากแบบสับเซท (กดซ้ำวนซีนถัดไป)
         // ---------------------------------------------
         if (sceneWarps != null && sceneWarps.Length > 0)
         {
-            foreach (var warp in sceneWarps)
+            foreach (var group in sceneWarps)
             {
-                if (warp.warpKey != KeyCode.None && Input.GetKeyDown(warp.warpKey))
+                if (group.warpKey != KeyCode.None && Input.GetKeyDown(group.warpKey))
                 {
-                    if (!string.IsNullOrEmpty(warp.sceneName))
-                    {
-                        Debug.Log($"<color=green><b>[Cheat] Warping to scene: {warp.sceneName}</b></color>");
-                        SceneManager.LoadScene(warp.sceneName);
-                        break;
-                    }
+                    WarpToNextSceneInGroup(group);
+                    break;
                 }
             }
+        }
+    }
+
+    private void WarpToNextSceneInGroup(SceneWarpGroup group)
+    {
+        if (group.sceneNames == null || group.sceneNames.Length == 0) return;
+
+        string activeSceneName = SceneManager.GetActiveScene().name;
+        int currentIndex = Array.IndexOf(group.sceneNames, activeSceneName);
+
+        // ถ้าอยู่ซีนในกลุ่มนี้อยู่แล้ว ให้ขยับไปซีนถัดไป (วนกลับไป 0 เมื่อถึงตัวสุดท้าย)
+        // ถ้าไม่ได้อยู่ในกลุ่มนี้ ให้ไปซีนแรก (Index 0)
+        int nextIndex = (currentIndex >= 0) ? (currentIndex + 1) % group.sceneNames.Length : 0;
+        string targetScene = group.sceneNames[nextIndex];
+
+        if (!string.IsNullOrEmpty(targetScene))
+        {
+            Debug.Log($"<color=green><b>[Cheat] Warping [{group.groupName}] ({nextIndex + 1}/{group.sceneNames.Length}) -> {targetScene}</b></color>");
+            SceneManager.LoadScene(targetScene);
         }
     }
 }
