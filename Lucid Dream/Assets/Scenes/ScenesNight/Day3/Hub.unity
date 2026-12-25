@@ -239,6 +239,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1419564645914659793, guid: dac8c35310f36924388264dd416d5c45, type: 3}
+      propertyPath: 'sceneWarps.Array.data[0].sceneNames.Array.data[2]'
+      value: House
+      objectReference: {fileID: 0}
     - target: {fileID: 2370224047580390765, guid: dac8c35310f36924388264dd416d5c45, type: 3}
       propertyPath: m_Name
       value: Player

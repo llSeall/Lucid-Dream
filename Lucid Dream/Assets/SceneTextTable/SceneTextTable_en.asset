@@ -79,6 +79,10 @@ MonoBehaviour:
     m_Localized: The first physical fitness test will begin shortly
     m_Metadata:
       m_Items: []
+  - m_Id: 35055414004060160
+    m_Localized: The first physical fitness test will begin shortly
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

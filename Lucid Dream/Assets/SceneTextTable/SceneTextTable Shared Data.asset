@@ -75,6 +75,10 @@ MonoBehaviour:
     m_Key: Gym01
     m_Metadata:
       m_Items: []
+  - m_Id: 35055414004060160
+    m_Key: Gym02
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

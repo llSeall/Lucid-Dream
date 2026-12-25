@@ -873,14 +873,28 @@ MonoBehaviour:
   isInfiniteStamina: 0
   toggleStaminaKey: 282
   sceneWarps:
-  - sceneName: MoreHouse
-    warpKey: 283
-  - sceneName: HouseEdit
-    warpKey: 284
-  - sceneName: House
-    warpKey: 285
-  - sceneName: DaytimeScene
+  - groupName: TutorialScenes
     warpKey: 286
+    sceneNames:
+    - TutorialScenes
+    - TutorialScenes2
+  - groupName: House
+    warpKey: 283
+    sceneNames:
+    - MoreHouse
+    - HouseEdit
+    - House
+  - groupName: School
+    warpKey: 284
+    sceneNames:
+    - school01
+    - Gym
+  - groupName: Office
+    warpKey: 285
+    sceneNames:
+    - Hub
+    - Garage
+    - Office
 --- !u!114 &6690043627837173247
 MonoBehaviour:
   m_ObjectHideFlags: 0
