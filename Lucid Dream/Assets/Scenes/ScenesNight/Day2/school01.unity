@@ -562,6 +562,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Box2 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 1811312336604695779, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10645,6 +10649,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Box2 (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 1811312336604695779, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7715369676993685413, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
       propertyPath: m_Size.x
       value: 0.029999997
@@ -19168,6 +19176,10 @@ PrefabInstance:
       value: Side table
       objectReference: {fileID: 0}
     - target: {fileID: 1087557485097957721, guid: cd63921d42d893f45923e3c9d1596f23, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1087557485097957721, guid: cd63921d42d893f45923e3c9d1596f23, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 16
       objectReference: {fileID: 0}
@@ -25756,6 +25768,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Box2 (12)
       objectReference: {fileID: 0}
+    - target: {fileID: 1811312336604695779, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7715369676993685413, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
       propertyPath: m_Size.x
       value: 0.029999996
@@ -30079,6 +30095,10 @@ PrefabInstance:
     - target: {fileID: 1811312336604695779, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
       propertyPath: m_Name
       value: Box2 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1811312336604695779, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -41998,7 +42018,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 16
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1087650367
 Transform:
   m_ObjectHideFlags: 0
@@ -42362,6 +42382,10 @@ PrefabInstance:
     - target: {fileID: 1811312336604695779, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
       propertyPath: m_Name
       value: Box2 (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1811312336604695779, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -43101,6 +43125,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Box2 (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 1811312336604695779, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -43775,6 +43803,10 @@ PrefabInstance:
     - target: {fileID: 1811312336604695779, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
       propertyPath: m_Name
       value: Box2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1811312336604695779, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -46997,6 +47029,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: fridge (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 6473167095286037303, guid: 2143bfe716bdc8543b0faae4312bbf9d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -48609,6 +48645,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Box2 (11)
       objectReference: {fileID: 0}
+    - target: {fileID: 1811312336604695779, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7715369676993685413, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
       propertyPath: m_Size.x
       value: 0.03673396
@@ -49982,6 +50022,10 @@ PrefabInstance:
     - target: {fileID: 1811312336604695779, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
       propertyPath: m_Name
       value: Box2 (10)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1811312336604695779, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7715369676993685413, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
       propertyPath: m_Size.z
@@ -58199,6 +58243,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Box2 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 1811312336604695779, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -63037,6 +63085,10 @@ PrefabInstance:
     - target: {fileID: 1811312336604695779, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
       propertyPath: m_Name
       value: Box2 (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1811312336604695779, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -72051,6 +72103,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: fridge
       objectReference: {fileID: 0}
+    - target: {fileID: 6473167095286037303, guid: 2143bfe716bdc8543b0faae4312bbf9d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -72727,6 +72783,10 @@ PrefabInstance:
     - target: {fileID: 1811312336604695779, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
       propertyPath: m_Name
       value: Box2 (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1811312336604695779, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -74355,6 +74415,10 @@ PrefabInstance:
     - target: {fileID: 1811312336604695779, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
       propertyPath: m_Name
       value: Box2 (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1811312336604695779, guid: 0d363b57311b9a546b37efca3dfec38f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
